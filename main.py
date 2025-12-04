@@ -103,9 +103,19 @@ check_mark = Label()
 check_mark.grid(column=1, row=3)
 
 
-
-
-
-
-
 window.mainloop()
+
+
+'''
+Jeśli Twój plik od razu tworzy okno i wywołuje mainloop() przy imporcie, testy staną się trudne. Możesz:
+
+Importować moduł przez runpy.run_module z ustawieniem __name__="not_main" (żeby zmylić warunek),
+ale w Twoim oryginalnym kodzie nie ma if __name__ == "__main__", więc i tak uruchomi mainloop().
+
+Lepsze rozwiązanie: dodaj tylko tę jedną linijkę ochronną w pliku:
+
+
+if __name__ == "__main__":
+    window.mainloop()
+
+'''
